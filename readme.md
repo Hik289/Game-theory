@@ -12,17 +12,22 @@
   <img src="assets/readme-figure.png" alt="Game Theory Simulation Toolkit overview" width="100%">
 </p>
 
-**Figure 1.** The overview figure maps the project around payoff matrices, strategy updates, equilibrium analysis, and simulation reports so new experiments have a clear path through the code.
+## Abstract
 
-## Scope
+This repository is a conference-style artifact for mechanism-design simulations and game-theoretic experiment runners. It packages the code and notes needed to inspect the central research question: How do AM, KTH, SPI, and SR mechanisms compare under parallel simulation settings? The emphasis is on transparent entry points, reproducible execution, and clear separation between code, local data, and generated outputs.
 
-This repository is organized as a conference-style research artifact for mechanism-design models and parallel experiment runners. Game Theory Simulation Toolkit collects model implementations and experiment runners for AM, KTH, SPI, and SR mechanisms. It is organized for repeated simulation: define model assumptions, run parallel experiments, and compare outputs with the saved spreadsheet and report artifacts.
+## Artifact at a Glance
 
-The README is structured for fast inspection by reviewers and future collaborators: it states the artifact scope, the main entry points, the reproduction path, and the outputs that should be checked after a run.
+| Item | Details |
+| --- | --- |
+| Research question | How do AM, KTH, SPI, and SR mechanisms compare under parallel simulation settings? |
+| Primary artifact | Mechanism model files, parallel runners, spreadsheets, and reports. |
+| Main entry points | `AM_parallel_main.py`, `KTH_parallel_main.py`, `SPI_parallel_main.py`, `SR_parallel_main.py` |
+| Expected outputs | Simulation tables, payoff summaries, and comparison reports. |
 
-## Artifact Contents
+## Repository Structure
 
-| Component | Role |
+| Item | Details |
 | --- | --- |
 | `AMModel.py`, `KTHModel.py`, `SPIModel.py`, `SRModel.py` | mechanism-specific model definitions. |
 | `AM_parallel_main.py`, `KTH_parallel_main.py`, `SPI_parallel_main.py`, `SR_parallel_main.py` | parallel experiment entry points. |
@@ -30,29 +35,29 @@ The README is structured for fast inspection by reviewers and future collaborato
 | `action.xlsx`, `profit.xlsx`, `Q.xlsx` | input or output spreadsheets for experiment analysis. |
 | `Summary-8.pdf`, `Summary-9.pdf` | saved summary reports. |
 
-## Reproduction Guide
+## Reproducibility Protocol
 
 1. `git clone git@github.com:Hik289/Game-theory.git`
 2. `python -m venv .venv && source .venv/bin/activate`
 3. `python -m pip install -U pip numpy pandas scipy openpyxl matplotlib`
 4. Start with the model file for the mechanism of interest, then run its matching `*_parallel_main.py` script.
+5. Record the data window, random seed, software versions, machine type, and exact command used for any full rerun.
+6. Store regenerated figures, tables, checkpoints, or reports under the existing result folders instead of overwriting raw inputs.
 
-For a full rerun, record the data window, random seed, software versions, machine type, and command used for each experiment. Keep raw datasets outside Git unless they are small public fixtures.
+## Evaluation Protocol
 
-## Experimental Workflow
-
-| Stage | What to Check |
+| Step | Reviewer-facing check |
 | --- | --- |
-| Setup | Confirm local data paths, environment packages, and any MATLAB or notebook paths before running experiments. |
-| Run | Execute the smallest script or notebook first, then scale to the full experiment once outputs match expectations. |
-| Inspect | Compare generated figures, logs, tables, and saved result folders against the intended analysis. |
-| Extend | Add new experiments as separate scripts or notebooks with explicit names instead of overwriting existing artifacts. |
+| Environment | Confirm the listed runtime or notebook environment starts without modifying tracked files. |
+| Minimal run | Execute the smallest entry point before launching longer experiments. |
+| Output check | Compare regenerated files with the expected figures, tables, logs, or reports named in this README. |
+| Extension check | Add new runs as separate scripts, notebooks, or result folders with explicit names. |
 
-## Expected Outputs
+## Expected Results
 
-- Recreated figures, tables, notebooks, reports, or saved result files from the listed entry points.
-- A clear mapping from each experiment command to its generated output location.
-- Updated notes when a script depends on local data, private paths, or external software.
+- The main scripts or notebooks should regenerate the project-specific artifacts listed in **Artifact at a Glance**.
+- Outputs should be traceable to a command, parameter setting, and data window.
+- Any private data path or machine-specific setting should be documented before sharing the artifact externally.
 
 ## Paper or Reference
 
@@ -60,7 +65,7 @@ No external paper link is currently attached to this project. For now, the code,
 
 ## Citation
 
-If this repository supports academic work, cite the linked paper when available. Otherwise cite the repository version used in your experiment.
+If this repository supports a paper, cite the paper first and the artifact version second. If no paper is attached, cite the repository snapshot used in the experiment.
 
 ```bibtex
 @misc{game_theory_artifact_2026,
@@ -68,7 +73,7 @@ If this repository supports academic work, cite the linked paper when available.
   author = {Hik289},
   year = {2026},
   howpublished = {\url{https://github.com/Hik289/Game-theory}},
-  note = {Research artifact}
+  note = {Conference-style research artifact}
 }
 ```
 
@@ -76,11 +81,11 @@ If this repository supports academic work, cite the linked paper when available.
 
 No explicit license file is included yet. Add one before public reuse, redistribution, or package release.
 
-## Reviewer Notes
+## Reviewer Checklist
 
-| Item | Status |
+| Claim | How to inspect it |
 | --- | --- |
-| Code | Included in this repository. |
-| Data | Expected to be configured locally unless a small fixture is committed. |
-| Environment | Base dependencies are listed in the reproduction guide; pin a lockfile for archival release. |
-| Results | Store generated artifacts under the existing result, report, log, or output folders. |
+| Code availability | Code and notebooks are present in the repository. |
+| Reproducibility | The protocol above gives the expected setup and run order. |
+| Result traceability | Generated outputs should live in named result, report, log, or output folders. |
+| Extensibility | New experiments should preserve existing artifacts and add clearly named outputs. |
